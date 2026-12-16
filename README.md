@@ -1,43 +1,91 @@
-# Astro Starter Kit: Minimal
+Mark L Simmonds — Portfolio & Blog
 
-```sh
-npm create astro@latest -- --template minimal
-```
+A lightweight, fast personal portfolio and blog built with Astro. Static by default, content written in Markdown/MDX, deployed on Cloudflare Pages.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Live site: https://mlsimmonds.com
 
-## 🚀 Project Structure
+Goals
+Ship minimal JavaScript and score well on Core Web Vitals
+Keep content in the repo, versioned with Git (no database, no CMS)
+Rebuild modern web dev skills with a real, deployed project
+Tech Stack
+Area	Choice
+Framework	Astro (TypeScript, strict mode)
+Styling	Tailwind CSS (or plain CSS, update if so)
+Content	Markdown / MDX via Astro content collections
+Search	Pagefind (planned)
+Hosting	Cloudflare Pages
+Tooling	pnpm, Biome or ESLint + Prettier
+Getting Started
 
-Inside of your Astro project, you'll see the following folders and files:
+Requirements: Node.js (current LTS), pnpm, Git.
 
-```text
-/
-├── public/
+bash
+git clone https://github.com/your-username/your-repo.git
+cd your-repo
+pnpm install
+pnpm dev
+
+The dev server runs at http://localhost:4321.
+
+Scripts
+Command	What it does
+pnpm dev	Start the local dev server
+pnpm build	Build the production site to dist/
+pnpm preview	Preview the production build locally
+pnpm astro check	Type-check .astro and TS files
+Project Structure
+text
+.
+├── public/                 # Static assets served as-is (favicon, robots.txt)
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+│   ├── components/         # Reusable .astro components (and any islands)
+│   ├── content/
+│   │   ├── blog/           # Blog posts (.md / .mdx)
+│   │   └── projects/       # Portfolio case studies
+│   ├── content.config.ts   # Collection schemas (Zod)
+│   ├── layouts/            # Shared page layouts
+│   ├── pages/              # File-based routes
+│   └── styles/             # Global styles
+├── astro.config.mjs
+├── package.json
+└── tsconfig.json
+Writing a Blog Post
+Add a new file in src/content/blog/, for example my-first-post.md.
+Include the required frontmatter (defined in src/content.config.ts):
+md
+---
+title: "My First Post"
+description: "A short summary used for SEO and previews."
+pubDate: 2026-01-01
+tags: ["astro", "web"]
+draft: false
+---
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Post content goes here.
+Commit and push. The site rebuilds and deploys automatically.
+Deployment
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Deployed on Cloudflare Pages, connected to this repo.
 
-Any static assets, like images, can be placed in the `public/` directory.
+Build command: pnpm build
+Output directory: dist
+Production branch: main
+Every other branch and pull request gets its own preview URL.
 
-## 🧞 Commands
+The canonical URL is set as site in astro.config.mjs, since the sitemap, RSS feed, and canonical tags depend on it.
 
-All commands are run from the root of the project, from a terminal:
+Roadmap
+[ ] Base layout, navigation, home and about pages
+[ ] First deploy to *.pages.dev
+[ ] Blog content collection, post pages, and tags
+[ ] RSS feed, sitemap, SEO and Open Graph metadata
+[ ] Projects section with case studies
+[ ] Custom domain connected
+[ ] Search with Pagefind
+[ ] Accessibility and Lighthouse pass
+[ ] Contact form via a serverless endpoint
+[ ] Analytics (privacy-friendly)
+License
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Code is released under the MIT License. Blog and project content is © Your Name, all rights reserved.
